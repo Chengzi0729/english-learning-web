@@ -41,6 +41,7 @@ import {
   listSessions,
   fetchSessionMessages,
   deleteSession,
+  IS_LOCAL_BACKEND,
   type Citation,
   type ChatMode,
   type RetrievalHit,
@@ -265,7 +266,7 @@ export default function AiChatPage() {
               AI 答疑助手
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              单词、语法、翻译、作文随问随答；接入本地 DeepSeek 后端，流式输出。
+              单词、语法、翻译、作文随问随答；接入大模型后端，流式输出。
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -311,8 +312,11 @@ export default function AiChatPage() {
               role="button"
               aria-pressed={mode === 'kb'}
               variant={mode === 'kb' ? 'default' : 'outline'}
-              className="cursor-pointer gap-1.5"
-              onClick={() => setMode('kb')}
+              className={`gap-1.5 ${IS_LOCAL_BACKEND ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'}`}
+              onClick={() => {
+                if (IS_LOCAL_BACKEND) setMode('kb');
+              }}
+              title={IS_LOCAL_BACKEND ? undefined : '公网版暂不支持知识库答疑，请使用联网问答'}
             >
               <BookOpen className="h-3.5 w-3.5" /> 知识库答疑
             </Badge>

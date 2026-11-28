@@ -29,7 +29,7 @@ export default function EvalPage() {
   useEffect(() => {
     fetchEvalQuestions()
       .then(setQuestions)
-      .catch(() => setError('评测题目加载失败，请确认后端 8000 端口已启动。'))
+      .catch(() => setError('评测题目加载失败，请确认后端服务已启动后重试。'))
       .finally(() => setQuestionsLoading(false));
   }, []);
 

@@ -35,6 +35,9 @@ jobs:
         env:
           # 输出标准 index.html + assets 平铺结构，不做妙搭产物分层
           SKIP_MIAODA_OUTPUT: '1'
+          # 公网后端地址：在仓库 Settings → Secrets and variables → Actions → Variables
+          # 配置 VITE_API_BASE（形如 https://<后端域名>/api/v1）；未配置时前端回退本地默认地址
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

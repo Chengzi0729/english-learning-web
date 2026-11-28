@@ -157,7 +157,7 @@ export default function SettingsPage() {
       setForm((prev) => ({ ...prev, deepseekKey: '', searchKey: '' }));
       setMessage({ type: 'ok', text: '配置已保存，对新一轮问答生效。' });
     } catch {
-      setMessage({ type: 'err', text: '保存失败：后端未连接或返回异常，请确认 8000 端口服务已启动。' });
+      setMessage({ type: 'err', text: '保存失败：后端未连接或返回异常，请稍后重试。' });
     } finally {
       setSaving(false);
     }
@@ -197,7 +197,7 @@ export default function SettingsPage() {
 
       {backendDown && (
         <div className="flex items-center gap-2 rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
-          后端服务未连接（127.0.0.1:8000）。外观主题可正常修改，模型配置需启动后端后保存。
+          后端服务未连接。外观主题可正常修改，模型配置需后端可用后保存。
         </div>
       )}
 

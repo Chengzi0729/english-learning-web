@@ -5,6 +5,9 @@
 export const AI_API_BASE =
   import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8000/api/v1';
 
+/** 后端是否指向本机（默认本地后端）；注入公网后端地址后为 false。 */
+export const IS_LOCAL_BACKEND = /^(http:\/\/127\.0\.0\.1|http:\/\/localhost)/.test(AI_API_BASE);
+
 export interface Citation {
   ref: number;
   chunk_id: number;
@@ -35,7 +38,7 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
   try {
     resp = await fetch(url, init);
   } catch {
-    throw new Error('无法连接后端服务，请确认 127.0.0.1:8000 已启动后重试。');
+    throw new Error('无法连接后端服务，请稍后重试。');
   }
   if (!resp.ok) throw new Error(`请求失败（HTTP ${resp.status}）`);
   return (await resp.json()) as T;
@@ -47,7 +50,7 @@ async function requestVoid(url: string, init?: RequestInit): Promise<void> {
   try {
     resp = await fetch(url, init);
   } catch {
-    throw new Error('无法连接后端服务，请确认 127.0.0.1:8000 已启动后重试。');
+    throw new Error('无法连接后端服务，请稍后重试。');
   }
   if (!resp.ok) throw new Error(`请求失败（HTTP ${resp.status}）`);
 }
@@ -92,7 +95,7 @@ export async function chatStream(
       } satisfies ChatRequestBody),
     });
   } catch {
-    cb.onError?.('无法连接 AI 后端服务（127.0.0.1:8000），请先启动 netqa 后端后重试。');
+    cb.onError?.('无法连接 AI 后端服务，请稍后重试。');
     return;
   }
 
