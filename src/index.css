@@ -1,0 +1,87 @@
+@import url('https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+
+/* AI 答疑气泡内的 Markdown 排版 */
+.prose-chat {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.prose-chat > *:first-child {
+  margin-top: 0;
+}
+.prose-chat > *:last-child {
+  margin-bottom: 0;
+}
+.prose-chat p {
+  margin: 0.35rem 0;
+}
+.prose-chat h1,
+.prose-chat h2,
+.prose-chat h3,
+.prose-chat h4 {
+  margin: 0.6rem 0 0.3rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.prose-chat h1 { font-size: 1.05rem; }
+.prose-chat h2 { font-size: 1rem; }
+.prose-chat h3 { font-size: 0.95rem; }
+.prose-chat ul,
+.prose-chat ol {
+  margin: 0.35rem 0;
+  padding-left: 1.25rem;
+}
+.prose-chat ul { list-style: disc; }
+.prose-chat ol { list-style: decimal; }
+.prose-chat li { margin: 0.2rem 0; }
+.prose-chat strong { font-weight: 600; }
+.prose-chat code {
+  background: rgb(0 0 0 / 6%);
+  border-radius: 0.25rem;
+  padding: 0 0.25rem;
+  font-size: 0.85em;
+}
+.prose-chat pre {
+  margin: 0.5rem 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 7%);
+  overflow-x: auto;
+}
+.prose-chat pre code { background: transparent; padding: 0; }
+.prose-chat a {
+  color: var(--color-primary, #0f766e);
+  text-decoration: underline;
+}
+.prose-chat blockquote {
+  border-left: 2px solid rgb(0 0 0 / 15%);
+  padding-left: 0.75rem;
+  color: rgb(0 0 0 / 65%);
+}
+
+/* 答疑侧栏：覆盖 Radix ScrollArea 自动插入的 table 包裹层，避免长标题把列表撑出侧栏 */
+.chat-session-aside [data-slot="scroll-area-viewport"] > div {
+  display: block !important;
+  width: 100%;
+  min-width: 0;
+}
+
+/* tw-animate-css 的 enter/exit 关键帧只定义了单侧起始/结束态，补全另一端，
+   避免弹窗、遮罩、下拉等浮层卡在透明起始态看不到内容 */
+@keyframes enter {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+@keyframes exit {
+  from {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
